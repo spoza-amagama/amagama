@@ -1,6 +1,7 @@
 name: amagama
-description: Amagama – match-the-words game for 5–8 year olds
-version: 1.0.0+1
+description: Amagama – learn sight words through 20 short sentences (ages 5–8).
+publish_to: "none"
+version: 2.0.0+1
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
@@ -8,47 +9,55 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
   provider: ^6.1.2
   shared_preferences: ^2.2.3
   audioplayers: ^6.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.4
   flutter_native_splash: ^2.4.7
 
 flutter:
   uses-material-design: true
 
+  # Every folder is listed explicitly: Flutter does not include sub-folders.
   assets:
-    - assets/avatars/
-    - assets/audio/words/
-    - assets/audio/sentences/
-    - assets/audio/messages/regular/
-    - assets/audio/messages/bronze/
-    - assets/audio/messages/silver/
-    - assets/audio/messages/gold/
-    - assets/logo/amagama_logo.png
+    - assets/data/
+    - assets/audio/words/boy/
+    - assets/audio/words/girl/
+    - assets/audio/sentences/boy/
+    - assets/audio/sentences/girl/
+    - assets/audio/rewards/regular/
+    - assets/audio/rewards/bronze/
+    - assets/audio/rewards/silver/
+    - assets/audio/rewards/gold/
+    - assets/audio/ui/
+    - assets/images/avatars/
+    - assets/images/badges/
+    - assets/images/logo/
 
   fonts:
     - family: NunitoKids
       fonts:
-        - asset: assets/fonts/Nunito/Nunito-ExtraBold.ttf
-        - asset: assets/fonts/Nunito/Nunito-Bold.ttf
         - asset: assets/fonts/Nunito/Nunito-Regular.ttf
+        - asset: assets/fonts/Nunito/Nunito-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Nunito/Nunito-ExtraBold.ttf
+          weight: 800
 
-dev_dependencies:
-  flutter_launcher_icons: ^0.14.4
-
-# ⚙️ Configure app icon generation
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/logo/amagama_logo.png"
+  image_path: "assets/images/logo/amagama_logo.png"
   adaptive_icon_background: "#FFF8E1"
-  adaptive_icon_foreground: "assets/logo/amagama_logo.png"
+  adaptive_icon_foreground: "assets/images/logo/amagama_logo.png"
 
-# ⚙️ Configure splash screen
 flutter_native_splash:
   color: "#FFF8E1"
-  image: assets/logo/amagama_logo.png
+  image: assets/images/logo/amagama_logo.png
   android_12:
     color: "#FFF8E1"
-    image: assets/logo/amagama_logo.png
+    image: assets/images/logo/amagama_logo.png

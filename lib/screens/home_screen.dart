@@ -1,286 +1,76 @@
-// /lib/screens/home_screen.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../state/index.dart';
-import '../data/index.dart';
-import '../widgets/index.dart';
-import '../screens/index.dart';
 
+import '../core/asset_paths.dart';
+import '../state/app_state.dart';
+import '../theme.dart';
+import '../widgets/common.dart';
+import 'learn_screen.dart';
+import 'settings_screen.dart';
+
+/// Level select: one tile per sentence. Locked until the previous one has a star.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final game = context.watch<GameController>();
-    final s = sentences[game.currentSentenceIndex];
-    final screen = MediaQuery.of(context).size;
-    final isSmall = screen.height < 720 || screen.width < 380;
+    final app = context.watch<AppState>();
+    final sentences = app.curriculum.sentences;
 
     return Scaffold(
       appBar: AppBar(
+        leading: Padding(
+          padding: const EdgeInsets.all(6),
+          child: CircleAvatar(backgroundImage: AssetImage(AssetPaths.avatar(app.avatar))),
+        ),
         title: const Text('Amagama'),
-        backgroundColor: const Color(0xFFFFC107),
         actions: [
+          Center(child: Text('${app.totalStars} ', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800))),
+          const Icon(Icons.star_rounded, color: AppColors.star),
           IconButton(
-            tooltip: 'Reset Game',
-            icon: const Icon(Icons.refresh_rounded),
-            onPressed: () async {
-              final ok = await showDialog<bool>(
-                context: context,
-                builder: (_) => AlertDialog(
-                  title: const Text('Reset everything?'),
-                  content: const Text(
-                    'This will erase all progress, trophies, and locks.',
-                  ),
-                  actions: [
-                    TextButton(
-                        onPressed: () => Navigator.pop(context, false),
-                        child: const Text('Cancel')),
-                    FilledButton(
-                        onPressed: () => Navigator.pop(context, true),
-                        child: const Text('Reset')),
-                  ],
-                ),
-              );
-              if (ok == true) {
-                await game.resetAll();
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Game reset.')),
-                  );
-                }
-              }
-            },
+            icon: const Icon(Icons.settings_rounded),
+            tooltip: 'Grown-ups',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SettingsScreen()),
+            ),
           ),
         ],
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFFFFF8E1), Color(0xFFFFECB3)],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
+      body: GridView.builder(
+        padding: const EdgeInsets.all(16),
+        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 160,
+          mainAxisSpacing: 14,
+          crossAxisSpacing: 14,
         ),
-        child: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final content = ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: constraints.maxWidth,
-                  minHeight: constraints.maxHeight,
-                ),
-                child: IntrinsicHeight(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      // --- Header ---
-                      Column(
-                        children: [
-                          const SizedBox(height: 8),
-                          Image.asset(
-                            'assets/logo/amagama_logo.png',
-                            width: isSmall ? 80 : 100,
-                            height: isSmall ? 80 : 100,
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            'Your Sentence',
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineSmall!
-                                .copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: isSmall ? 18 : 20,
-                                ),
-                          ),
-                          const SizedBox(height: 8),
-                          Card(
-                            elevation: 2,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 12,
-                                horizontal: 16,
-                              ),
-                              child: Text(
-                                s.text,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleMedium!
-                                    .copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: isSmall ? 16 : 18,
-                                    ),
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-
-                          // 🏆 Trophy chips that wrap automatically
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                            child: Wrap(
-                              alignment: WrapAlignment.center,
-                              spacing: 4,
-                              runSpacing: 4,
-                              children: [
-                                _TrophyChip(
-                                  label: 'Bronze',
-                                  earned: game.currentProg.trophyBronze,
-                                  color: const Color(0xFFCD7F32),
-                                ),
-                                _TrophyChip(
-                                  label: 'Silver',
-                                  earned: game.currentProg.trophySilver,
-                                  color: const Color(0xFFC0C0C0),
-                                ),
-                                _TrophyChip(
-                                  label: 'Gold',
-                                  earned: game.currentProg.trophyGold,
-                                  color: const Color(0xFFFFD700),
-                                ),
-                                Text(
-                                  '(${game.currentProg.cyclesCompleted}/${game.cyclesTarget})',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodySmall!
-                                      .copyWith(fontWeight: FontWeight.w500),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      // --- Sentence Carousel ---
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: SentenceCarousel(
-                          count: sentences.length,
-                          currentIndex: game.currentSentenceIndex,
-                          isUnlocked: game.isSentenceUnlocked,
-                          onTap: (i) => game.jumpToSentence(i),
-                          sentenceText: (i) => sentences[i].text,
-                        ),
-                      ),
-
-                      // --- Buttons Section ---
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 8),
-                        child: Column(
-                          children: [
-                            SizedBox(
-                              width: double.infinity,
-                              child: FilledButton.tonalIcon(
-                                icon: const Icon(Icons.play_arrow_rounded),
-                                label: const Text('Play'),
-                                style: FilledButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(
-                                    vertical: 12,
-                                  ),
-                                ),
-                                onPressed: () {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute(
-                                        builder: (_) => const PlayScreen()),
-                                  );
-                                },
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: FilledButton.tonalIcon(
-                                    icon: const Icon(Icons.assessment_rounded),
-                                    label: const Text('Progress'),
-                                    style: FilledButton.styleFrom(
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 12,
-                                      ),
-                                    ),
-                                    onPressed: () {
-                                      Navigator.of(context).push(
-                                        MaterialPageRoute(
-                                            builder: (_) =>
-                                                const ProgressScreen()),
-                                      );
-                                    },
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: FilledButton.tonalIcon(
-                                    icon: const Icon(Icons.settings_rounded),
-                                    label: const Text('Grown-Ups'),
-                                    style: FilledButton.styleFrom(
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 12,
-                                      ),
-                                    ),
-                                    onPressed: () {
-                                      Navigator.of(context).push(
-                                        MaterialPageRoute(
-                                            builder: (_) =>
-                                                const SettingsScreen()),
-                                      );
-                                    },
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-
-              return SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: content,
-              );
-            },
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _TrophyChip extends StatelessWidget {
-  final String label;
-  final bool earned;
-  final Color color;
-  const _TrophyChip({
-    required this.label,
-    required this.earned,
-    required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Chip(
-      visualDensity: VisualDensity.compact,
-      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      avatar: Icon(
-        Icons.emoji_events_rounded,
-        color: earned ? color : Colors.black26,
-        size: 16,
-      ),
-      label: Text(
-        label,
-        style: const TextStyle(fontSize: 12),
-      ),
-      backgroundColor: earned ? color.withOpacity(0.15) : Colors.black12,
-      shape: StadiumBorder(
-        side: BorderSide(color: earned ? color : Colors.black26),
+        itemCount: sentences.length,
+        itemBuilder: (context, i) {
+          final s = sentences[i];
+          final unlocked = app.isUnlocked(s.id);
+          return Card(
+            color: unlocked ? Colors.white : AppColors.locked,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(24),
+              onTap: unlocked
+                  ? () => Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => LearnScreen(sentence: s)),
+                      )
+                  : null,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  unlocked
+                      ? Text('${s.id}', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w800))
+                      : const Icon(Icons.lock_rounded, size: 40, color: Colors.white),
+                  const SizedBox(height: 6),
+                  StarRow(stars: app.starsFor(s.id)),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }

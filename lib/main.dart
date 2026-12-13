@@ -1,12 +1,19 @@
-// /lib/main.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'state/index.dart';
-import 'screens/index.dart';
-import 'theme/theme.dart';
+
+import 'screens/avatar_screen.dart';
+import 'screens/home_screen.dart';
+import 'state/app_state.dart';
+import 'theme.dart';
 
 void main() {
-  runApp(const AmagamaApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => AppState()..init(),
+      child: const AmagamaApp(),
+    ),
+  );
 }
 
 class AmagamaApp extends StatelessWidget {
@@ -14,34 +21,19 @@ class AmagamaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => GameController()..init(),
-      child: MaterialApp(
-        title: 'Amagama',
-        theme: buildTheme(),
-        home: const LoadingWrapper(),
+    return MaterialApp(
+      title: 'Amagama',
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(),
+      home: Consumer<AppState>(
+        builder: (context, app, _) {
+          if (!app.ready) {
+            return const Scaffold(body: Center(child: CircularProgressIndicator()));
+          }
+          // First launch: pick an avatar, then straight to the sentences.
+          return app.hasAvatar ? const HomeScreen() : const AvatarScreen(firstRun: true);
+        },
       ),
     );
-  }
-}
-
-class LoadingWrapper extends StatelessWidget {
-  const LoadingWrapper({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final game = context.watch<GameController>();
-    final ready = game.progress.isNotEmpty && game.deck.isNotEmpty;
-
-    if (!ready) {
-      return const Scaffold(
-        backgroundColor: Color(0xFFFFF8E1),
-        body: Center(
-          child: CircularProgressIndicator(color: Color(0xFFFFC107)),
-        ),
-      );
-    }
-
-    return const HomeScreen();
   }
 }

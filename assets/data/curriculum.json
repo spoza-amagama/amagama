@@ -1,0 +1,681 @@
+{
+  "version": 1,
+  "voices": [
+    "boy",
+    "girl"
+  ],
+  "sentences": [
+    {
+      "id": 1,
+      "text": "Cats sit on the mat.",
+      "words": [
+        "cats",
+        "sit",
+        "on",
+        "the",
+        "mat"
+      ]
+    },
+    {
+      "id": 2,
+      "text": "I see you and him.",
+      "words": [
+        "i",
+        "see",
+        "you",
+        "and",
+        "him"
+      ]
+    },
+    {
+      "id": 3,
+      "text": "She had one big dog.",
+      "words": [
+        "she",
+        "had",
+        "one",
+        "big",
+        "dog"
+      ]
+    },
+    {
+      "id": 4,
+      "text": "We can go with them.",
+      "words": [
+        "we",
+        "can",
+        "go",
+        "with",
+        "them"
+      ]
+    },
+    {
+      "id": 5,
+      "text": "He is in the house.",
+      "words": [
+        "he",
+        "is",
+        "in",
+        "the",
+        "house"
+      ]
+    },
+    {
+      "id": 6,
+      "text": "They are at the park.",
+      "words": [
+        "they",
+        "are",
+        "at",
+        "the",
+        "park"
+      ]
+    },
+    {
+      "id": 7,
+      "text": "This was for your book.",
+      "words": [
+        "this",
+        "was",
+        "for",
+        "your",
+        "book"
+      ]
+    },
+    {
+      "id": 8,
+      "text": "From where did you come?",
+      "words": [
+        "from",
+        "where",
+        "did",
+        "you",
+        "come"
+      ]
+    },
+    {
+      "id": 9,
+      "text": "What will she do now?",
+      "words": [
+        "what",
+        "will",
+        "she",
+        "do",
+        "now"
+      ]
+    },
+    {
+      "id": 10,
+      "text": "Not all people like that.",
+      "words": [
+        "not",
+        "all",
+        "people",
+        "like",
+        "that"
+      ]
+    },
+    {
+      "id": 11,
+      "text": "Time has gone so fast.",
+      "words": [
+        "time",
+        "has",
+        "gone",
+        "so",
+        "fast"
+      ]
+    },
+    {
+      "id": 12,
+      "text": "More work makes good days.",
+      "words": [
+        "more",
+        "work",
+        "makes",
+        "good",
+        "days"
+      ]
+    },
+    {
+      "id": 13,
+      "text": "Look into my first box.",
+      "words": [
+        "look",
+        "into",
+        "my",
+        "first",
+        "box"
+      ]
+    },
+    {
+      "id": 14,
+      "text": "There were two small birds.",
+      "words": [
+        "there",
+        "were",
+        "two",
+        "small",
+        "birds"
+      ]
+    },
+    {
+      "id": 15,
+      "text": "Call me when it's over.",
+      "words": [
+        "call",
+        "me",
+        "when",
+        "its",
+        "over"
+      ]
+    },
+    {
+      "id": 16,
+      "text": "Find water under the bridge.",
+      "words": [
+        "find",
+        "water",
+        "under",
+        "the",
+        "bridge"
+      ]
+    },
+    {
+      "id": 17,
+      "text": "Before we sleep, eat dinner.",
+      "words": [
+        "before",
+        "we",
+        "sleep",
+        "eat",
+        "dinner"
+      ]
+    },
+    {
+      "id": 18,
+      "text": "Make sound with your mouth.",
+      "words": [
+        "make",
+        "sound",
+        "with",
+        "your",
+        "mouth"
+      ]
+    },
+    {
+      "id": 19,
+      "text": "Could you bring this here?",
+      "words": [
+        "could",
+        "you",
+        "bring",
+        "this",
+        "here"
+      ]
+    },
+    {
+      "id": 20,
+      "text": "Every child should read today.",
+      "words": [
+        "every",
+        "child",
+        "should",
+        "read",
+        "today"
+      ]
+    }
+  ],
+  "words": [
+    {
+      "id": "cats",
+      "text": "cats",
+      "firstSentence": 1
+    },
+    {
+      "id": "sit",
+      "text": "sit",
+      "firstSentence": 1
+    },
+    {
+      "id": "on",
+      "text": "on",
+      "firstSentence": 1
+    },
+    {
+      "id": "the",
+      "text": "the",
+      "firstSentence": 1
+    },
+    {
+      "id": "mat",
+      "text": "mat",
+      "firstSentence": 1
+    },
+    {
+      "id": "i",
+      "text": "I",
+      "firstSentence": 2
+    },
+    {
+      "id": "see",
+      "text": "see",
+      "firstSentence": 2
+    },
+    {
+      "id": "you",
+      "text": "you",
+      "firstSentence": 2
+    },
+    {
+      "id": "and",
+      "text": "and",
+      "firstSentence": 2
+    },
+    {
+      "id": "him",
+      "text": "him",
+      "firstSentence": 2
+    },
+    {
+      "id": "she",
+      "text": "she",
+      "firstSentence": 3
+    },
+    {
+      "id": "had",
+      "text": "had",
+      "firstSentence": 3
+    },
+    {
+      "id": "one",
+      "text": "one",
+      "firstSentence": 3
+    },
+    {
+      "id": "big",
+      "text": "big",
+      "firstSentence": 3
+    },
+    {
+      "id": "dog",
+      "text": "dog",
+      "firstSentence": 3
+    },
+    {
+      "id": "we",
+      "text": "we",
+      "firstSentence": 4
+    },
+    {
+      "id": "can",
+      "text": "can",
+      "firstSentence": 4
+    },
+    {
+      "id": "go",
+      "text": "go",
+      "firstSentence": 4
+    },
+    {
+      "id": "with",
+      "text": "with",
+      "firstSentence": 4
+    },
+    {
+      "id": "them",
+      "text": "them",
+      "firstSentence": 4
+    },
+    {
+      "id": "he",
+      "text": "he",
+      "firstSentence": 5
+    },
+    {
+      "id": "is",
+      "text": "is",
+      "firstSentence": 5
+    },
+    {
+      "id": "in",
+      "text": "in",
+      "firstSentence": 5
+    },
+    {
+      "id": "house",
+      "text": "house",
+      "firstSentence": 5
+    },
+    {
+      "id": "they",
+      "text": "they",
+      "firstSentence": 6
+    },
+    {
+      "id": "are",
+      "text": "are",
+      "firstSentence": 6
+    },
+    {
+      "id": "at",
+      "text": "at",
+      "firstSentence": 6
+    },
+    {
+      "id": "park",
+      "text": "park",
+      "firstSentence": 6
+    },
+    {
+      "id": "this",
+      "text": "this",
+      "firstSentence": 7
+    },
+    {
+      "id": "was",
+      "text": "was",
+      "firstSentence": 7
+    },
+    {
+      "id": "for",
+      "text": "for",
+      "firstSentence": 7
+    },
+    {
+      "id": "your",
+      "text": "your",
+      "firstSentence": 7
+    },
+    {
+      "id": "book",
+      "text": "book",
+      "firstSentence": 7
+    },
+    {
+      "id": "from",
+      "text": "from",
+      "firstSentence": 8
+    },
+    {
+      "id": "where",
+      "text": "where",
+      "firstSentence": 8
+    },
+    {
+      "id": "did",
+      "text": "did",
+      "firstSentence": 8
+    },
+    {
+      "id": "come",
+      "text": "come",
+      "firstSentence": 8
+    },
+    {
+      "id": "what",
+      "text": "what",
+      "firstSentence": 9
+    },
+    {
+      "id": "will",
+      "text": "will",
+      "firstSentence": 9
+    },
+    {
+      "id": "do",
+      "text": "do",
+      "firstSentence": 9
+    },
+    {
+      "id": "now",
+      "text": "now",
+      "firstSentence": 9
+    },
+    {
+      "id": "not",
+      "text": "not",
+      "firstSentence": 10
+    },
+    {
+      "id": "all",
+      "text": "all",
+      "firstSentence": 10
+    },
+    {
+      "id": "people",
+      "text": "people",
+      "firstSentence": 10
+    },
+    {
+      "id": "like",
+      "text": "like",
+      "firstSentence": 10
+    },
+    {
+      "id": "that",
+      "text": "that",
+      "firstSentence": 10
+    },
+    {
+      "id": "time",
+      "text": "time",
+      "firstSentence": 11
+    },
+    {
+      "id": "has",
+      "text": "has",
+      "firstSentence": 11
+    },
+    {
+      "id": "gone",
+      "text": "gone",
+      "firstSentence": 11
+    },
+    {
+      "id": "so",
+      "text": "so",
+      "firstSentence": 11
+    },
+    {
+      "id": "fast",
+      "text": "fast",
+      "firstSentence": 11
+    },
+    {
+      "id": "more",
+      "text": "more",
+      "firstSentence": 12
+    },
+    {
+      "id": "work",
+      "text": "work",
+      "firstSentence": 12
+    },
+    {
+      "id": "makes",
+      "text": "makes",
+      "firstSentence": 12
+    },
+    {
+      "id": "good",
+      "text": "good",
+      "firstSentence": 12
+    },
+    {
+      "id": "days",
+      "text": "days",
+      "firstSentence": 12
+    },
+    {
+      "id": "look",
+      "text": "look",
+      "firstSentence": 13
+    },
+    {
+      "id": "into",
+      "text": "into",
+      "firstSentence": 13
+    },
+    {
+      "id": "my",
+      "text": "my",
+      "firstSentence": 13
+    },
+    {
+      "id": "first",
+      "text": "first",
+      "firstSentence": 13
+    },
+    {
+      "id": "box",
+      "text": "box",
+      "firstSentence": 13
+    },
+    {
+      "id": "there",
+      "text": "there",
+      "firstSentence": 14
+    },
+    {
+      "id": "were",
+      "text": "were",
+      "firstSentence": 14
+    },
+    {
+      "id": "two",
+      "text": "two",
+      "firstSentence": 14
+    },
+    {
+      "id": "small",
+      "text": "small",
+      "firstSentence": 14
+    },
+    {
+      "id": "birds",
+      "text": "birds",
+      "firstSentence": 14
+    },
+    {
+      "id": "call",
+      "text": "call",
+      "firstSentence": 15
+    },
+    {
+      "id": "me",
+      "text": "me",
+      "firstSentence": 15
+    },
+    {
+      "id": "when",
+      "text": "when",
+      "firstSentence": 15
+    },
+    {
+      "id": "its",
+      "text": "it's",
+      "firstSentence": 15
+    },
+    {
+      "id": "over",
+      "text": "over",
+      "firstSentence": 15
+    },
+    {
+      "id": "find",
+      "text": "find",
+      "firstSentence": 16
+    },
+    {
+      "id": "water",
+      "text": "water",
+      "firstSentence": 16
+    },
+    {
+      "id": "under",
+      "text": "under",
+      "firstSentence": 16
+    },
+    {
+      "id": "bridge",
+      "text": "bridge",
+      "firstSentence": 16
+    },
+    {
+      "id": "before",
+      "text": "before",
+      "firstSentence": 17
+    },
+    {
+      "id": "sleep",
+      "text": "sleep",
+      "firstSentence": 17
+    },
+    {
+      "id": "eat",
+      "text": "eat",
+      "firstSentence": 17
+    },
+    {
+      "id": "dinner",
+      "text": "dinner",
+      "firstSentence": 17
+    },
+    {
+      "id": "make",
+      "text": "make",
+      "firstSentence": 18
+    },
+    {
+      "id": "sound",
+      "text": "sound",
+      "firstSentence": 18
+    },
+    {
+      "id": "mouth",
+      "text": "mouth",
+      "firstSentence": 18
+    },
+    {
+      "id": "could",
+      "text": "could",
+      "firstSentence": 19
+    },
+    {
+      "id": "bring",
+      "text": "bring",
+      "firstSentence": 19
+    },
+    {
+      "id": "here",
+      "text": "here",
+      "firstSentence": 19
+    },
+    {
+      "id": "every",
+      "text": "every",
+      "firstSentence": 20
+    },
+    {
+      "id": "child",
+      "text": "child",
+      "firstSentence": 20
+    },
+    {
+      "id": "should",
+      "text": "should",
+      "firstSentence": 20
+    },
+    {
+      "id": "read",
+      "text": "read",
+      "firstSentence": 20
+    },
+    {
+      "id": "today",
+      "text": "today",
+      "firstSentence": 20
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../core/asset_paths.dart';
+import '../models/curriculum.dart';
+import '../state/app_state.dart';
+import '../state/quiz_session.dart';
+import '../theme.dart';
+import '../widgets/common.dart';
+import 'learn_screen.dart';
+
+/// Quiz mode: hear a word, tap it from 4 cards.
+class QuizScreen extends StatefulWidget {
+  const QuizScreen({super.key, required this.sentence});
+  final Sentence sentence;
+
+  @override
+  State<QuizScreen> createState() => _QuizScreenState();
+}
+
+class _QuizScreenState extends State<QuizScreen> {
+  late QuizSession _quiz;
+  String? _wrongId;
+  String? _rightId;
+  bool _locked = false;
+
+  AppState get _app => context.read<AppState>();
+
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  void _start() {
+    final app = context.read<AppState>();
+    _quiz = QuizSession.build(
+      sentenceWords: app.curriculum.wordsOf(widget.sentence),
+      pool: app.curriculum.wordsUpTo(widget.sentence.id),
+    );
+    _wrongId = _rightId = null;
+    _locked = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _askCurrent());
+  }
+
+  void _askCurrent() {
+    if (!_quiz.finished) _app.sayWord(_quiz.current.target.id);
+  }
+
+  Future<void> _onTap(Word w) async {
+    if (_locked) return;
+    if (_quiz.answer(w)) {
+      setState(() {
+        _rightId = w.id;
+        _wrongId = null;
+        _locked = true;
+      });
+      _app.audio.playTap();
+      await Future.delayed(const Duration(milliseconds: 600));
+      if (!mounted) return;
+      setState(() {
+        _rightId = null;
+        _locked = false;
+      });
+      if (_quiz.finished) {
+        await _finish();
+      } else {
+        _askCurrent();
+      }
+    } else {
+      setState(() => _wrongId = w.id);
+      _app.sayWord(_quiz.current.target.id); // repeat the word to help
+    }
+  }
+
+  Future<void> _finish() async {
+    final stars = _quiz.stars;
+    await _app.recordQuiz(widget.sentence.id, stars);
+    _app.audio.playReward(switch (stars) {
+      3 => RewardTier.gold,
+      2 => RewardTier.silver,
+      1 => RewardTier.bronze,
+      _ => RewardTier.regular,
+    });
+    if (!mounted) return;
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Sentence ${widget.sentence.id}')),
+      body: SafeArea(child: _quiz.finished ? _results() : _question()),
+    );
+  }
+
+  Widget _question() {
+    final q = _quiz.current;
+    return Padding(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        children: [
+          LinearProgressIndicator(
+            value: _quiz.index / _quiz.total,
+            minHeight: 12,
+            borderRadius: BorderRadius.circular(6),
+          ),
+          const Spacer(),
+          IconButton.filled(
+            iconSize: 64,
+            tooltip: 'Hear the word again',
+            icon: const Icon(Icons.hearing_rounded),
+            onPressed: _askCurrent,
+          ),
+          const Spacer(),
+          // Capped width so the 2×2 cards fit iPad landscape without overflowing.
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            mainAxisSpacing: 16,
+            crossAxisSpacing: 16,
+            childAspectRatio: 2,
+            physics: const NeverScrollableScrollPhysics(),
+            children: [
+              for (final w in q.options)
+                WordTile(
+                  text: w.text,
+                  fontSize: 38,
+                  color: w.id == _rightId
+                      ? AppColors.correct
+                      : w.id == _wrongId
+                          ? const Color(0xFFFFCDD2)
+                          : Colors.white,
+                  onTap: () => _onTap(w),
+                ),
+            ],
+          ),
+          ),
+          const Spacer(),
+        ],
+      ),
+    );
+  }
+
+  Widget _results() {
+    final stars = _quiz.stars;
+    final next = widget.sentence.id + 1;
+    final hasNext = _app.curriculum.sentences.any((s) => s.id == next);
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          StarRow(stars: stars, size: 72),
+          const SizedBox(height: 12),
+          Text('${_quiz.score} / ${_quiz.total}',
+              style: const TextStyle(fontSize: 36, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 32),
+          Wrap(
+            spacing: 16,
+            runSpacing: 16,
+            alignment: WrapAlignment.center,
+            children: [
+              ElevatedButton.icon(
+                icon: const Icon(Icons.replay_rounded),
+                label: const Text('Again'),
+                onPressed: () => setState(_start),
+              ),
+              if (stars > 0 && hasNext)
+                ElevatedButton.icon(
+                  icon: const Icon(Icons.arrow_forward_rounded),
+                  label: const Text('Next'),
+                  onPressed: () => Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => LearnScreen(
+                        sentence: _app.curriculum.sentences.firstWhere((s) => s.id == next),
+                      ),
+                    ),
+                  ),
+                ),
+              if (stars == 0 || !hasNext)
+                ElevatedButton.icon(
+                  icon: const Icon(Icons.home_rounded),
+                  label: const Text('Home'),
+                  onPressed: () => Navigator.pop(context),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
