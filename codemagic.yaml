@@ -1,0 +1,58 @@
+# Codemagic: build iOS on every push to v2-restart and send it to TestFlight.
+#
+# One-time setup in Codemagic (codemagic.io):
+#   1. Add the GitHub repo spoza-amagama/amagama.
+#   2. Team settings → Integrations → Developer Portal: add an App Store Connect
+#      API key and name it exactly "Amagama ASC" (or change the name below).
+#   3. Code signing identities: let Codemagic fetch/create the distribution
+#      certificate and App Store profile for com.spoza.amagama.
+#   4. In App Store Connect, create the app with bundle ID com.spoza.amagama,
+#      then paste its Apple ID (App Information → Apple ID) into APP_STORE_APPLE_ID.
+
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Amagama ASC
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.spoza.amagama
+      vars:
+        APP_STORE_APPLE_ID: 0000000000 # TODO: replace with the app's Apple ID
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: v2-restart
+          include: true
+      cancel_previous_builds: true
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Run tests
+        script: flutter test
+      - name: Set up code signing
+        script: xcode-project use-profiles
+      - name: Install pods
+        script: find . -name "Podfile" -execdir pod install \;
+      - name: Build ipa
+        script: |
+          LATEST=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          BUILD_NUMBER=$((LATEST + 1))
+          flutter build ipa --release \
+            --build-number=$BUILD_NUMBER \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
