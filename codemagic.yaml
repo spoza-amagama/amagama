@@ -19,7 +19,6 @@ workflows:
     environment:
       flutter: stable
       xcode: latest
-      cocoapods: default
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.spoza.amagama
@@ -39,8 +38,6 @@ workflows:
         script: flutter test
       - name: Set up code signing
         script: xcode-project use-profiles
-      - name: Install pods
-        script: find . -name "Podfile" -execdir pod install \;
       - name: Build ipa
         script: |
           LATEST=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
