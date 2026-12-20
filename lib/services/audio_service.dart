@@ -6,8 +6,8 @@ import '../core/asset_paths.dart';
 /// All playback goes through here. One player for speech (words and
 /// sentences) so clips never overlap, and one for short UI effects.
 class AudioService {
-  final AudioPlayer _speech = AudioPlayer();
-  final AudioPlayer _fx = AudioPlayer();
+  late final AudioPlayer _speech = AudioPlayer(); // created on first use
+  late final AudioPlayer _fx = AudioPlayer();
 
   Future<void> playWord(String wordId, Voice v) => _play(_speech, AssetPaths.wordAudio(wordId, v));
 

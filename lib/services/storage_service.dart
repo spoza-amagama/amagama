@@ -8,9 +8,8 @@ class StorageService {
   static const _ns = 'amagama.v2';
   static const _kVoice = '$_ns.voice';
   static const _kAvatar = '$_ns.avatar';
-  static String _kStars(int sentenceId) => '$_ns.stars.$sentenceId';
-  static const _kGames = '$_ns.games.played';
-  static const _kGameStars = '$_ns.games.stars';
+  static String _kStars(int sentenceId) => '$_ns.stars.$sentenceId'; // latest game
+  static String _kBest(int sentenceId) => '$_ns.best.$sentenceId'; // for unlocking
 
   late final SharedPreferences _prefs;
 
@@ -28,19 +27,23 @@ class StorageService {
   int get avatar => _prefs.getInt(_kAvatar) ?? -1;
   Future<void> setAvatar(int i) => _prefs.setInt(_kAvatar, i);
 
+  /// Stars from the most recent game of this sentence (0 if never played).
   int stars(int sentenceId) => _prefs.getInt(_kStars(sentenceId)) ?? 0;
-  Future<void> setStars(int sentenceId, int stars) => _prefs.setInt(_kStars(sentenceId), stars);
+  bool played(int sentenceId) => _prefs.containsKey(_kStars(sentenceId));
 
-  /// Every finished game counts, replays included.
-  int get gamesPlayed => _prefs.getInt(_kGames) ?? 0;
-  int get gameStars => _prefs.getInt(_kGameStars) ?? 0;
-  Future<void> addGame(int stars) async {
-    await _prefs.setInt(_kGames, gamesPlayed + 1);
-    await _prefs.setInt(_kGameStars, gameStars + stars);
+  /// Best stars ever for this sentence (only used to keep the next unlocked).
+  /// Falls back to the stored score for progress saved before best was kept.
+  int best(int sentenceId) => _prefs.getInt(_kBest(sentenceId)) ?? stars(sentenceId);
+
+  /// A replay replaces the sentence's previous score.
+  Future<void> setStars(int sentenceId, int stars) async {
+    await _prefs.setInt(_kStars(sentenceId), stars);
+    if (stars > best(sentenceId)) await _prefs.setInt(_kBest(sentenceId), stars);
   }
 
   Future<void> resetProgress() async {
-    final keys = _prefs.getKeys().where((k) => k.startsWith('$_ns.stars.') || k.startsWith('$_ns.games.'));
+    final keys = _prefs.getKeys().where((k) =>
+        k.startsWith('$_ns.stars.') || k.startsWith('$_ns.best.') || k.startsWith('$_ns.games.'));
     for (final k in keys.toList()) {
       await _prefs.remove(k);
     }

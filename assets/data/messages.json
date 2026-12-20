@@ -1,5 +1,5 @@
 {
-  "_help": "Congratulation messages shown when a sentence is finished. One is picked at random from the list that matches the stars just earned. Placeholders: {stars} = '3 stars' / '1 star' earned this time, {total} = all stars won so far (every game counts), {max} = stars possible so far (3 per game played). Keep them short and simple for ages 5-8.",
+  "_help": "Congratulation messages shown when a sentence is finished. One is picked at random from the list that matches the stars just earned. Placeholders: {stars} = '3 stars' / '1 star' earned this time, {total} = stars won, adding each played sentence's latest score (a replay replaces the old score), {max} = stars possible (3 per sentence played). Keep them short and simple for ages 5-8.",
 
   "gold": [
     "Amazing! You have earned {stars}. You have {total} in total. Keep going!",

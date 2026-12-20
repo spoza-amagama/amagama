@@ -67,8 +67,8 @@ class HelpScreen extends StatelessWidget {
               _Step(
                 icon: Icons.replay_rounded,
                 title: 'Play again',
-                body: 'Replay any sentence to win more stars. '
-                    'Each sentence shows the most stars you have won.',
+                body: 'Replay any sentence to try again. '
+                    'Your new score takes the place of the old one.',
               ),
               _Step(
                 icon: Icons.home_rounded,
