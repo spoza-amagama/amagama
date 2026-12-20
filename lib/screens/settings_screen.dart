@@ -109,34 +109,55 @@ class SettingsScreen extends StatelessWidget {
   }
 
   static Future<void> _rename(BuildContext context, AppState app, Player player) async {
-    final controller = TextEditingController(text: player.name);
     final name = await showDialog<String>(
       context: context,
-      builder: (c) => StatefulBuilder(
-        builder: (c, setState) {
-          final problem = app.nameProblem(controller.text, exceptId: player.id);
-          return AlertDialog(
-            title: const Text('Change name'),
-            content: TextField(
-              controller: controller,
-              autofocus: true,
-              maxLength: Player.maxNameLength,
-              textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(errorText: problem),
-              onChanged: (_) => setState(() {}),
-            ),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
-              TextButton(
-                onPressed: problem == null ? () => Navigator.pop(c, controller.text) : null,
-                child: const Text('Save'),
-              ),
-            ],
-          );
-        },
-      ),
+      builder: (_) => _RenameDialog(app: app, player: player),
     );
-    controller.dispose();
     if (name != null) await app.renamePlayer(name);
+  }
+}
+
+/// The dialog owns its text controller and disposes it only when the dialog
+/// itself is gone (after its closing animation), so nothing touches a
+/// disposed controller.
+class _RenameDialog extends StatefulWidget {
+  const _RenameDialog({required this.app, required this.player});
+  final AppState app;
+  final Player player;
+
+  @override
+  State<_RenameDialog> createState() => _RenameDialogState();
+}
+
+class _RenameDialogState extends State<_RenameDialog> {
+  late final _controller = TextEditingController(text: widget.player.name);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final problem = widget.app.nameProblem(_controller.text, exceptId: widget.player.id);
+    return AlertDialog(
+      title: const Text('Change name'),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: Player.maxNameLength,
+        textCapitalization: TextCapitalization.words,
+        decoration: InputDecoration(errorText: problem),
+        onChanged: (_) => setState(() {}),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(
+          onPressed: problem == null ? () => Navigator.pop(context, _controller.text) : null,
+          child: const Text('Save'),
+        ),
+      ],
+    );
   }
 }
