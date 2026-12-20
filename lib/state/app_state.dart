@@ -23,12 +23,14 @@ class AppState extends ChangeNotifier {
 
   late Curriculum curriculum;
   late MessageLibrary messages;
+  Map<String, String> _messageAudio = const {};
   bool ready = false;
 
   Future<void> init() async {
     await _storage.init();
     curriculum = await _repo.load();
     messages = await _repo.loadMessages();
+    _messageAudio = await _repo.loadMessageAudio();
     ready = true;
     notifyListeners();
   }
@@ -52,9 +54,29 @@ class AppState extends ChangeNotifier {
 
   int get maxStars => curriculum.sentences.length * 3;
 
-  /// A congratulation line for the stars just earned.
-  String congratulate(int stars) =>
+  /// A congratulation message for the stars just earned.
+  Congrats? congratulate(int stars) =>
       messages.pick(stars: stars, total: totalStars, max: maxStars);
+
+  /// Clip paths that speak [c]. Empty if any piece has no audio
+  /// (e.g. messages.json was edited without re-running the generator).
+  List<String> messageClips(Congrats c) {
+    final clips = <String>[];
+    for (final p in c.parts) {
+      if (!p.isNumber) {
+        final file = _messageAudio[p.value];
+        if (file == null) return const [];
+        clips.add(AssetPaths.messagePhrase(file));
+      } else {
+        clips.add(switch (p.value) {
+          'stars' => AssetPaths.messageStars(c.stars),
+          'total' => AssetPaths.messageStars(c.total),
+          _ => AssetPaths.messageNumber(c.max),
+        });
+      }
+    }
+    return clips;
+  }
 
   int get totalStars => curriculum.sentences.fold(0, (sum, s) => sum + starsFor(s.id));
 

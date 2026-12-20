@@ -31,6 +31,9 @@ flutter:
     - assets/audio/sentences/boy/
     - assets/audio/sentences/girl/
     - assets/audio/ui/
+    - assets/audio/messages/
+    - assets/audio/messages/phrases/
+    - assets/audio/messages/numbers/
     - assets/images/avatars/
     - assets/images/badges/
     - assets/images/logo/

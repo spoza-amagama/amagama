@@ -14,11 +14,33 @@ class AudioService {
   Future<void> playSentence(int sentenceId, Voice v) =>
       _play(_speech, AssetPaths.sentenceAudio(sentenceId, v));
 
+  /// Plays clips back to back on the speech player. Starting any other
+  /// speech (a word, a sentence, another sequence) stops it.
+  Future<void> playSequence(List<String> assetPaths) async {
+    final run = ++_run;
+    for (final path in assetPaths) {
+      if (run != _run) return;
+      final done = _speech.onPlayerComplete.first
+          .timeout(const Duration(seconds: 8), onTimeout: () {});
+      try {
+        await _speech.stop();
+        await _speech.play(AssetSource(path.replaceFirst('assets/', '')));
+      } catch (e) {
+        debugPrint('Audio failed: $path -> $e');
+        continue;
+      }
+      await done;
+    }
+  }
+
   Future<void> playTap() => _play(_fx, AssetPaths.tapSound);
 
   Future<void> playLocked() => _play(_fx, AssetPaths.lockedSound);
 
+  int _run = 0; // bumps when new speech starts, cancelling a sequence
+
   Future<void> _play(AudioPlayer p, String assetPath) async {
+    if (p == _speech) _run++;
     try {
       await p.stop();
       // AssetSource paths are relative to "assets/".
