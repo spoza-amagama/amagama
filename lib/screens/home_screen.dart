@@ -28,14 +28,7 @@ class HomeScreen extends StatelessWidget {
         actions: [
           Center(child: Text('${app.totalStars} ', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800))),
           const Icon(Icons.star_rounded, color: AppColors.star),
-          IconButton(
-            icon: const Icon(Icons.help_outline_rounded),
-            tooltip: 'How to play',
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const HelpScreen()),
-            ),
-          ),
+          const HelpButton(),
           IconButton(
             icon: const Icon(Icons.settings_rounded),
             tooltip: 'Grown-ups',

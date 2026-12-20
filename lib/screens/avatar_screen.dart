@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/asset_paths.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import 'help_screen.dart';
 
 /// Pick an animal. Shown on first launch and from Settings.
 class AvatarScreen extends StatelessWidget {
@@ -17,6 +18,7 @@ class AvatarScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Pick your animal'),
         automaticallyImplyLeading: !firstRun,
+        actions: const [HelpButton()],
       ),
       body: GridView.builder(
         padding: const EdgeInsets.all(20),

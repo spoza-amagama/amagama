@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../models/curriculum.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
+import 'help_screen.dart';
 import 'quiz_screen.dart';
 
 /// Learn mode: hear the whole sentence, then tap each word to hear it alone.
@@ -34,7 +35,7 @@ class _LearnScreenState extends State<LearnScreen> {
     final ready = _heard.length == words.length;
 
     return Scaffold(
-      appBar: AppBar(title: Text('Sentence ${widget.sentence.id}')),
+      appBar: AppBar(title: Text('Sentence ${widget.sentence.id}'), actions: const [HelpButton()]),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),

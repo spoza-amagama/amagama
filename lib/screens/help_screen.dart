@@ -3,7 +3,22 @@ import 'package:flutter/material.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 
-/// "How to play" – opened from the ? button on the home screen.
+/// The ? button shown in the top bar of every screen.
+class HelpButton extends StatelessWidget {
+  const HelpButton({super.key});
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+        icon: const Icon(Icons.help_outline_rounded),
+        tooltip: 'How to play',
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const HelpScreen()),
+        ),
+      );
+}
+
+/// "How to play" – opened from the ? button on every screen.
 class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key});
 

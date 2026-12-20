@@ -7,6 +7,7 @@ import '../state/app_state.dart';
 import '../state/quiz_session.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'help_screen.dart';
 import 'learn_screen.dart';
 
 /// Quiz mode: hear a word, tap it from 4 cards.
@@ -89,7 +90,7 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Sentence ${widget.sentence.id}')),
+      appBar: AppBar(title: Text('Sentence ${widget.sentence.id}'), actions: const [HelpButton()]),
       body: SafeArea(child: _quiz.finished ? _results() : _question()),
     );
   }
