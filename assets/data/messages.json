@@ -1,0 +1,35 @@
+{
+  "_help": "Congratulation messages shown when a sentence is finished. One is picked at random from the list that matches the stars just earned. Placeholders: {stars} = '3 stars' / '1 star' earned this time, {total} = '12 stars' / '1 star' in total, {max} = most stars possible (60). Keep them short and simple for ages 5-8.",
+
+  "gold": [
+    "Amazing! You have earned {stars}. You have {total} in total. Keep going!",
+    "Superstar! {stars} for you! That makes {total} altogether. Keep going!",
+    "Wow, you got them all! You have earned {stars}. You now have {total}.",
+    "Brilliant reading! You have earned {stars}. Your total is {total}. Keep it up!",
+    "Fantastic! {stars} this time. You have {total} out of {max}. On to the next one!",
+    "You are a word wizard! You have earned {stars}. That's {total} in total!"
+  ],
+
+  "silver": [
+    "Well done! You have earned {stars}. You have {total} in total. Keep going!",
+    "Great work! {stars} for you. That makes {total} altogether.",
+    "Nice reading! You have earned {stars}. Your total is {total}. Keep going!",
+    "Good job! {stars} this time. You now have {total}. Try again for 3!",
+    "Well done you! You have earned {stars}. You have {total} so far."
+  ],
+
+  "bronze": [
+    "Well done! You have earned {stars}. You have {total} in total. Keep going!",
+    "Good effort! You got {stars}. That makes {total} altogether.",
+    "You did it! {stars} for you. Your total is {total}. Keep practising!",
+    "Nice try! You have earned {stars}. Play again to win more!",
+    "Good work! {stars} this time. You have {total} so far. Keep going!"
+  ],
+
+  "none": [
+    "Good try! Listen again and have another go.",
+    "Nearly there! Play again to win a star.",
+    "Keep practising! You can do it. You have {total} so far.",
+    "Good listening! Try again and you will get a star."
+  ]
+}

@@ -25,6 +25,7 @@ class _QuizScreenState extends State<QuizScreen> {
   String? _wrongId;
   String? _rightId;
   bool _locked = false;
+  String _message = '';
 
   AppState get _app => context.read<AppState>();
 
@@ -79,7 +80,8 @@ class _QuizScreenState extends State<QuizScreen> {
     final stars = _quiz.stars;
     await _app.recordQuiz(widget.sentence.id, stars);
     if (!mounted) return;
-    setState(() {}); // show the finished screen with the whole sentence
+    // Show the finished screen with the whole sentence and a message.
+    setState(() => _message = _app.congratulate(stars));
     // Read the whole sentence, then the reward voice.
     await _app.audio.playSentenceAndWait(widget.sentence.id, _app.voice);
     if (!mounted || !_quiz.finished) return;
@@ -190,11 +192,22 @@ class _QuizScreenState extends State<QuizScreen> {
             onPressed: () => _app.saySentence(widget.sentence.id),
           ),
           const Spacer(),
-          StarRow(stars: stars, size: 72),
+          StarRow(stars: stars, size: 60),
           const SizedBox(height: 12),
           Text('${_quiz.score} / ${_quiz.total}',
               style: const TextStyle(fontSize: 36, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 32),
+          if (_message.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Text(
+                _message,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.3),
+              ),
+            ),
+          ],
+          const SizedBox(height: 20),
           Wrap(
             spacing: 16,
             runSpacing: 16,

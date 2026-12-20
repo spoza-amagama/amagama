@@ -9,6 +9,7 @@ class AssetPaths {
   AssetPaths._();
 
   static const curriculum = 'assets/data/curriculum.json';
+  static const messages = 'assets/data/messages.json';
   static const logo = 'assets/images/logo/amagama_logo.png';
 
   static const avatarCount = 17;

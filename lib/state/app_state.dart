@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../core/asset_paths.dart';
 import '../models/curriculum.dart';
+import '../models/messages.dart';
 import '../services/audio_service.dart';
 import '../services/curriculum_repository.dart';
 import '../services/storage_service.dart';
@@ -21,11 +22,13 @@ class AppState extends ChangeNotifier {
   final AudioService audio;
 
   late Curriculum curriculum;
+  late MessageLibrary messages;
   bool ready = false;
 
   Future<void> init() async {
     await _storage.init();
     curriculum = await _repo.load();
+    messages = await _repo.loadMessages();
     ready = true;
     notifyListeners();
   }
@@ -46,6 +49,12 @@ class AppState extends ChangeNotifier {
 
   // ---- Progress ----
   int starsFor(int sentenceId) => _storage.stars(sentenceId);
+
+  int get maxStars => curriculum.sentences.length * 3;
+
+  /// A congratulation line for the stars just earned.
+  String congratulate(int stars) =>
+      messages.pick(stars: stars, total: totalStars, max: maxStars);
 
   int get totalStars => curriculum.sentences.fold(0, (sum, s) => sum + starsFor(s.id));
 
