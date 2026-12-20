@@ -27,14 +27,6 @@ class HomeScreen extends StatelessWidget {
         ),
         title: const Text('Amagama'),
         actions: [
-          // Stars won out of stars possible (3 per game played).
-          Center(
-            child: Text(
-              app.possibleStars == 0 ? '0 ' : '${app.totalStars} / ${app.possibleStars} ',
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
-            ),
-          ),
-          const Icon(Icons.star_rounded, color: AppColors.star),
           const HelpButton(),
           IconButton(
             icon: const Icon(Icons.settings_rounded),
