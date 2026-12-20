@@ -51,13 +51,14 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/images/logo/amagama_logo.png"
-  adaptive_icon_background: "#FFF8E1"
+  image_path: "assets/images/logo/amagama_logo_ios.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#F4C84E"
   adaptive_icon_foreground: "assets/images/logo/amagama_logo.png"
 
 flutter_native_splash:
-  color: "#FFF8E1"
-  image: assets/images/logo/amagama_logo.png
+  color: "#F4C84E"
+  image: assets/images/splash/amagama_splash_1024.png
   android_12:
-    color: "#FFF8E1"
-    image: assets/images/logo/amagama_logo.png
+    color: "#F4C84E"
+    image: assets/images/splash/amagama_splash_1024.png

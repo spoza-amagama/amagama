@@ -42,4 +42,5 @@ class AssetPaths {
   static String badge(String id) => 'assets/images/badges/$id.png';
 
   static const tapSound = 'assets/audio/ui/drum.wav';
+  static const lockedSound = 'assets/audio/ui/locked.mp3';
 }

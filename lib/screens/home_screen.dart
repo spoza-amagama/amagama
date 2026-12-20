@@ -66,7 +66,7 @@ class HomeScreen extends StatelessWidget {
                         context,
                         MaterialPageRoute(builder: (_) => LearnScreen(sentence: s)),
                       )
-                  : null,
+                  : app.audio.playLocked,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

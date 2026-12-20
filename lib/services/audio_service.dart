@@ -24,6 +24,8 @@ class AudioService {
 
   Future<void> playTap() => _play(_fx, AssetPaths.tapSound);
 
+  Future<void> playLocked() => _play(_fx, AssetPaths.lockedSound);
+
   Future<void> _play(AudioPlayer p, String assetPath) async {
     try {
       await p.stop();

@@ -61,6 +61,7 @@ void main() {
       }
     });
     expectExists(AssetPaths.tapSound);
+    expectExists(AssetPaths.lockedSound);
     expectExists(AssetPaths.logo);
   });
 }
