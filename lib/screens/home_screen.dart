@@ -5,6 +5,7 @@ import '../core/asset_paths.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/nav_buttons.dart';
 import 'help_screen.dart';
 import 'learn_screen.dart';
 import 'settings_screen.dart';
@@ -37,6 +38,7 @@ class HomeScreen extends StatelessWidget {
               MaterialPageRoute(builder: (_) => const SettingsScreen()),
             ),
           ),
+          const ExitButton(),
         ],
       ),
       body: GridView.builder(

@@ -7,6 +7,7 @@ import '../state/quiz_session.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/fireworks.dart';
+import '../widgets/nav_buttons.dart';
 import 'help_screen.dart';
 import 'learn_screen.dart';
 
@@ -86,7 +87,7 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Sentence ${widget.sentence.id}'), actions: const [HelpButton()]),
+      appBar: AppBar(title: Text('Sentence ${widget.sentence.id}'), actions: const [HomeButton(), HelpButton()]),
       body: SafeArea(child: _quiz.finished ? _results() : _question()),
     );
   }

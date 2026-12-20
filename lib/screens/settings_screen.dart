@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../core/asset_paths.dart';
 import '../state/app_state.dart';
+import '../widgets/nav_buttons.dart';
 import 'avatar_screen.dart';
 import 'help_screen.dart';
 
@@ -13,7 +14,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = context.watch<AppState>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings'), actions: const [HelpButton()]),
+      appBar: AppBar(title: const Text('Settings'), actions: const [HomeButton(), HelpButton()]),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [

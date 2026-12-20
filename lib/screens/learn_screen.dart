@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../models/curriculum.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
+import '../widgets/nav_buttons.dart';
 import 'help_screen.dart';
 import 'quiz_screen.dart';
 
@@ -35,7 +36,7 @@ class _LearnScreenState extends State<LearnScreen> {
     final ready = _heard.length == words.length;
 
     return Scaffold(
-      appBar: AppBar(title: Text('Sentence ${widget.sentence.id}'), actions: const [HelpButton()]),
+      appBar: AppBar(title: Text('Sentence ${widget.sentence.id}'), actions: const [HomeButton(), HelpButton()]),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),

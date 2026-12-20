@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/nav_buttons.dart';
 
 /// The ? button shown in the top bar of every screen.
 class HelpButton extends StatelessWidget {
@@ -25,7 +26,7 @@ class HelpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('How to play')),
+      appBar: AppBar(title: const Text('How to play'), actions: const [HomeButton()]),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 640),
@@ -68,6 +69,11 @@ class HelpScreen extends StatelessWidget {
                 title: 'Play again',
                 body: 'Replay any sentence to win more stars. '
                     'Your total stars are shown at the top.',
+              ),
+              _Step(
+                icon: Icons.home_rounded,
+                title: 'Go home',
+                body: 'Tap the house at the top to go back to the sentences.',
               ),
               _Step(
                 icon: Icons.settings_rounded,
