@@ -22,16 +22,21 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        // Tap your animal to change player.
+        // A taller bar so the player's animal can be big. Tap it to change player.
+        toolbarHeight: 84,
+        leadingWidth: 92,
         leading: Padding(
-          padding: const EdgeInsets.all(6),
+          padding: const EdgeInsets.only(left: 12, top: 4, bottom: 4),
           child: InkWell(
             customBorder: const CircleBorder(),
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const PlayersScreen()),
             ),
-            child: CircleAvatar(backgroundImage: AssetImage(AssetPaths.avatar(app.avatar))),
+            child: CircleAvatar(
+              radius: 38,
+              backgroundImage: AssetImage(AssetPaths.avatar(app.avatar)),
+            ),
           ),
         ),
         title: Text(app.player!.name),
