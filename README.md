@@ -22,7 +22,7 @@ Pick an animal (first launch) → sentence grid → **Learn** (hear the sentence
 | Curriculum (single source) | `assets/data/curriculum.json` |
 | Word audio | `assets/audio/words/{boy,girl}/<word>.mp3` |
 | Sentence audio | `assets/audio/sentences/{boy,girl}/sNN.mp3` |
-| Reward audio | `assets/audio/rewards/{regular,bronze,silver,gold}/NN.mp3` |
+| Congratulation messages | `assets/data/messages.json` |
 | Avatars (512 px) | `assets/images/avatars/avatar_NN.png` (00–16) |
 | Badges | `assets/images/badges/badge_R_C.png` (not used yet) |
 | All file names | `lib/core/asset_paths.dart` |

@@ -3,8 +3,6 @@
 
 enum Voice { boy, girl }
 
-enum RewardTier { regular, bronze, silver, gold }
-
 class AssetPaths {
   AssetPaths._();
 
@@ -19,14 +17,6 @@ class AssetPaths {
     'badge_2_0', 'badge_2_1', 'badge_2_2',
   ];
 
-  /// Number of clips per reward tier (files are 01.mp3, 02.mp3, ...).
-  static const rewardClipCount = {
-    RewardTier.regular: 19,
-    RewardTier.bronze: 5,
-    RewardTier.silver: 5,
-    RewardTier.gold: 7,
-  };
-
   static String _two(int n) => n.toString().padLeft(2, '0');
 
   static String wordAudio(String wordId, Voice v) =>
@@ -34,9 +24,6 @@ class AssetPaths {
 
   static String sentenceAudio(int sentenceId, Voice v) =>
       'assets/audio/sentences/${v.name}/s${_two(sentenceId)}.mp3';
-
-  static String rewardAudio(RewardTier t, int n) =>
-      'assets/audio/rewards/${t.name}/${_two(n)}.mp3';
 
   static String avatar(int index) => 'assets/images/avatars/avatar_${_two(index)}.png';
 

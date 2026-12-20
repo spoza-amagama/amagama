@@ -48,18 +48,13 @@ void main() {
     }
   });
 
-  test('avatars, badges, rewards, UI sounds and logo exist', () {
+  test('avatars, badges, UI sounds and logo exist', () {
     for (var i = 0; i < AssetPaths.avatarCount; i++) {
       expectExists(AssetPaths.avatar(i));
     }
     for (final b in AssetPaths.badgeFiles) {
       expectExists(AssetPaths.badge(b));
     }
-    AssetPaths.rewardClipCount.forEach((tier, count) {
-      for (var n = 1; n <= count; n++) {
-        expectExists(AssetPaths.rewardAudio(tier, n));
-      }
-    });
     expectExists(AssetPaths.tapSound);
     expectExists(AssetPaths.lockedSound);
     expectExists(AssetPaths.logo);
