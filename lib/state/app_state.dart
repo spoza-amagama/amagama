@@ -50,23 +50,25 @@ class AppState extends ChangeNotifier {
   // ---- Progress ----
   int starsFor(int sentenceId) => _storage.stars(sentenceId);
 
-  int get maxStars => curriculum.sentences.length * 3;
+  /// Stars from every game played, replays included.
+  int get totalStars => _storage.gameStars;
+
+  /// Stars that could have been won: 3 for every game played.
+  int get possibleStars => _storage.gamesPlayed * 3;
 
   /// A congratulation line for the stars just earned.
   String congratulate(int stars) =>
-      messages.pick(stars: stars, total: totalStars, max: maxStars);
-
-  int get totalStars => curriculum.sentences.fold(0, (sum, s) => sum + starsFor(s.id));
+      messages.pick(stars: stars, total: totalStars, max: possibleStars);
 
   /// Sentence 1 is always open; each next one opens after earning ≥1 star.
   bool isUnlocked(int sentenceId) => sentenceId == 1 || starsFor(sentenceId - 1) > 0;
 
-  /// Keeps the best result. Returns true if it improved.
-  Future<bool> recordQuiz(int sentenceId, int stars) async {
-    if (stars <= starsFor(sentenceId)) return false;
-    await _storage.setStars(sentenceId, stars);
+  /// Adds the game to the running total, and keeps the sentence's best
+  /// score (which unlocks the next sentence and shows on its tile).
+  Future<void> recordQuiz(int sentenceId, int stars) async {
+    await _storage.addGame(stars);
+    if (stars > starsFor(sentenceId)) await _storage.setStars(sentenceId, stars);
     notifyListeners();
-    return true;
   }
 
   Future<void> resetProgress() async {
