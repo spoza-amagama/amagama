@@ -7,10 +7,11 @@ import '../state/app_state.dart';
 import '../state/quiz_session.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/fireworks.dart';
 import 'help_screen.dart';
 import 'learn_screen.dart';
 
-/// Quiz mode: hear a word, tap it from 4 cards.
+/// Quiz mode: hear a word, tap it from the sentence's 5 cards.
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key, required this.sentence});
   final Sentence sentence;
@@ -77,14 +78,17 @@ class _QuizScreenState extends State<QuizScreen> {
   Future<void> _finish() async {
     final stars = _quiz.stars;
     await _app.recordQuiz(widget.sentence.id, stars);
+    if (!mounted) return;
+    setState(() {}); // show the finished screen with the whole sentence
+    // Read the whole sentence, then the reward voice.
+    await _app.audio.playSentenceAndWait(widget.sentence.id, _app.voice);
+    if (!mounted || !_quiz.finished) return;
     _app.audio.playReward(switch (stars) {
       3 => RewardTier.gold,
       2 => RewardTier.silver,
       1 => RewardTier.bronze,
       _ => RewardTier.regular,
     });
-    if (!mounted) return;
-    setState(() {});
   }
 
   @override
@@ -150,10 +154,42 @@ class _QuizScreenState extends State<QuizScreen> {
     final stars = _quiz.stars;
     final next = widget.sentence.id + 1;
     final hasNext = _app.curriculum.sentences.any((s) => s.id == next);
-    return Center(
+    final words = _app.curriculum.wordsOf(widget.sentence);
+    final content = Padding(
+      padding: const EdgeInsets.all(20),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         children: [
+          const Spacer(),
+          // The whole sentence, laid out like Learn but not tappable.
+          LayoutBuilder(
+            builder: (context, box) {
+              final size = uniformTileSize(box.maxWidth, words.length);
+              return Wrap(
+                alignment: WrapAlignment.center,
+                spacing: tileGap,
+                runSpacing: tileGap,
+                children: [
+                  for (var i = 0; i < words.length; i++)
+                    WordTile(
+                      width: size.width,
+                      height: size.height,
+                      text: i == 0
+                          ? words[i].text[0].toUpperCase() + words[i].text.substring(1)
+                          : words[i].text,
+                      color: const Color(0xFFFFF3C4),
+                    ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 16),
+          IconButton.filled(
+            iconSize: 48,
+            tooltip: 'Hear the sentence',
+            icon: const Icon(Icons.volume_up_rounded),
+            onPressed: () => _app.saySentence(widget.sentence.id),
+          ),
+          const Spacer(),
           StarRow(stars: stars, size: 72),
           const SizedBox(height: 12),
           Text('${_quiz.score} / ${_quiz.total}',
@@ -190,8 +226,15 @@ class _QuizScreenState extends State<QuizScreen> {
                 ),
             ],
           ),
+          const Spacer(),
         ],
       ),
+    );
+    return Stack(
+      children: [
+        Positioned.fill(child: content),
+        if (stars > 0) const Positioned.fill(child: Fireworks()),
+      ],
     );
   }
 }

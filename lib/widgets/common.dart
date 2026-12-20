@@ -41,7 +41,7 @@ class WordTile extends StatelessWidget {
   const WordTile({
     super.key,
     required this.text,
-    required this.onTap,
+    this.onTap,
     this.color = Colors.white,
     this.fontSize = 34,
     this.width,
@@ -49,7 +49,7 @@ class WordTile extends StatelessWidget {
   });
 
   final String text;
-  final VoidCallback onTap;
+  final VoidCallback? onTap; // null = display only
   final Color color;
   final double fontSize;
   final double? width;

@@ -17,6 +17,15 @@ class AudioService {
   Future<void> playSentence(int sentenceId, Voice v) =>
       _play(_speech, AssetPaths.sentenceAudio(sentenceId, v));
 
+  /// Plays the sentence and returns when it has finished (or after a few
+  /// seconds, so a missing clip never blocks the app).
+  Future<void> playSentenceAndWait(int sentenceId, Voice v) async {
+    final done = _speech.onPlayerComplete.first
+        .timeout(const Duration(seconds: 6), onTimeout: () {});
+    await playSentence(sentenceId, v);
+    await done;
+  }
+
   Future<void> playReward(RewardTier tier) {
     final n = 1 + _rand.nextInt(AssetPaths.rewardClipCount[tier]!);
     return _play(_speech, AssetPaths.rewardAudio(tier, n));
