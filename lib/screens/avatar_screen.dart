@@ -7,10 +7,9 @@ import '../theme.dart';
 import '../widgets/nav_buttons.dart';
 import 'help_screen.dart';
 
-/// Pick an animal. Shown on first launch and from Settings.
+/// Change the current player's animal (from Settings).
 class AvatarScreen extends StatelessWidget {
-  const AvatarScreen({super.key, this.firstRun = false});
-  final bool firstRun;
+  const AvatarScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,8 +17,7 @@ class AvatarScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Pick your animal'),
-        automaticallyImplyLeading: !firstRun,
-        actions: [if (!firstRun) const HomeButton(), const HelpButton()],
+        actions: const [HomeButton(), HelpButton()],
       ),
       body: GridView.builder(
         padding: const EdgeInsets.all(20),
@@ -34,8 +32,7 @@ class AvatarScreen extends StatelessWidget {
           return GestureDetector(
             onTap: () async {
               await app.setAvatar(i);
-              // On first run, main.dart swaps to HomeScreen automatically.
-              if (!firstRun && context.mounted) Navigator.pop(context);
+              if (context.mounted) Navigator.pop(context);
             },
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),

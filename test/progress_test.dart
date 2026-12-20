@@ -1,3 +1,4 @@
+import 'package:amagama/core/asset_paths.dart';
 import 'package:amagama/models/curriculum.dart';
 import 'package:amagama/models/messages.dart';
 import 'package:amagama/services/curriculum_repository.dart';
@@ -24,10 +25,13 @@ class _FakeRepo extends CurriculumRepository {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Future<AppState> freshApp([Map<String, Object> saved = const {}]) async {
+  /// A fresh app with saved data [saved]. Adds a player called Sam unless
+  /// the saved data already has players (or [addSam] is false).
+  Future<AppState> freshApp([Map<String, Object> saved = const {}, bool addSam = true]) async {
     SharedPreferences.setMockInitialValues(saved);
     final app = AppState(repo: _FakeRepo());
     await app.init();
+    if (addSam && app.players.isEmpty) await app.addPlayer('Sam', 0);
     return app;
   }
 
@@ -59,10 +63,67 @@ void main() {
     expect(app.isUnlocked(2), isTrue);
   });
 
-  test('progress saved by an earlier build keeps its unlocks', () async {
-    final app = await freshApp({'amagama.v2.stars.1': 2});
+  test('progress from before players existed becomes "Player 1"', () async {
+    final app = await freshApp({
+      'amagama.v2.avatar': 5,
+      'amagama.v2.voice': 'boy',
+      'amagama.v2.stars.1': 2,
+    });
+    expect(app.players.map((p) => p.name), ['Player 1']);
+    expect(app.player!.avatar, 5);
+    expect(app.voice.name, 'boy');
     expect(app.isUnlocked(2), isTrue);
     expect(app.totalStars, 2);
+  });
+
+  test('each player has their own stars, voice and animal', () async {
+    final app = await freshApp();
+    final sam = app.player!.id;
+    await app.recordQuiz(1, 3);
+    await app.setVoice(Voice.boy);
+
+    await app.addPlayer('Mia', 4); // becomes the current player
+    expect(app.player!.name, 'Mia');
+    expect(app.totalStars, 0);
+    expect(app.isUnlocked(2), isFalse);
+    expect(app.voice, Voice.girl);
+    await app.recordQuiz(1, 1);
+
+    await app.switchPlayer(sam);
+    expect(app.totalStars, 3);
+    expect(app.voice, Voice.boy);
+    expect(app.avatar, 0);
+  });
+
+  test('names must be present, short and different', () async {
+    final app = await freshApp();
+    expect(app.nameProblem(''), isNotNull);
+    expect(app.nameProblem('  '), isNotNull);
+    expect(app.nameProblem('sam'), isNotNull); // Sam exists (any case)
+    expect(app.nameProblem('Sam', exceptId: app.player!.id), isNull); // own name
+    expect(app.nameProblem('A' * 21), isNotNull);
+    expect(app.nameProblem('Mia'), isNull);
+  });
+
+  test('removing a player deletes their progress only', () async {
+    final app = await freshApp();
+    final sam = app.player!.id;
+    await app.recordQuiz(1, 3);
+    await app.addPlayer('Mia', 1);
+    final mia = app.player!.id;
+    await app.recordQuiz(1, 2);
+
+    await app.deletePlayer(mia);
+    expect(app.hasPlayer, isFalse); // asks "Who's playing?"
+    expect(app.players.map((p) => p.name), ['Sam']);
+    await app.switchPlayer(sam);
+    expect(app.totalStars, 3);
+  });
+
+  test('a brand-new install has no players', () async {
+    final app = await freshApp(const {}, false);
+    expect(app.players, isEmpty);
+    expect(app.hasPlayer, isFalse);
   });
 
   test('reset clears scores and unlocks', () async {

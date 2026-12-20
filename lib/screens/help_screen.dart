@@ -34,9 +34,11 @@ class HelpScreen extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             children: const [
               _Step(
-                icon: Icons.pets_rounded,
-                title: 'Pick an animal',
-                body: 'Choose your animal friend. You can change it later in Settings.',
+                icon: Icons.people_alt_rounded,
+                title: "Who's playing?",
+                body: 'Tap your name to play. New here? Tap Add player, '
+                    'type your name and pick an animal. '
+                    'Tap your animal at the top to change player.',
               ),
               _Step(
                 icon: Icons.grid_view_rounded,

@@ -8,6 +8,7 @@ import '../widgets/common.dart';
 import '../widgets/nav_buttons.dart';
 import 'help_screen.dart';
 import 'learn_screen.dart';
+import 'players_screen.dart';
 import 'settings_screen.dart';
 
 /// Level select: one tile per sentence. Locked until the previous one has a star.
@@ -21,11 +22,19 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        // Tap your animal to change player.
         leading: Padding(
           padding: const EdgeInsets.all(6),
-          child: CircleAvatar(backgroundImage: AssetImage(AssetPaths.avatar(app.avatar))),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const PlayersScreen()),
+            ),
+            child: CircleAvatar(backgroundImage: AssetImage(AssetPaths.avatar(app.avatar))),
+          ),
         ),
-        title: const Text('Amagama'),
+        title: Text(app.player!.name),
         actions: [
           const HelpButton(),
           IconButton(
