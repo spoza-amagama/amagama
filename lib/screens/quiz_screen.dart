@@ -7,7 +7,7 @@ import '../state/app_state.dart';
 import '../state/quiz_session.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
-import '../widgets/fireworks.dart';
+import '../widgets/rockets.dart';
 import '../widgets/nav_buttons.dart';
 import 'help_screen.dart';
 import 'learn_screen.dart';
@@ -243,7 +243,7 @@ class _QuizScreenState extends State<QuizScreen> {
     return Stack(
       children: [
         Positioned.fill(child: content),
-        if (stars > 0) const Positioned.fill(child: Fireworks()),
+        if (stars > 0) const Positioned.fill(child: Rockets()),
       ],
     );
   }
