@@ -92,7 +92,8 @@ def pick_voice(requested):
 def speak(voice, text, dest, tmp):
     aiff = os.path.join(tmp, "clip.aiff")
     subprocess.run(["say", "-v", voice, "-r", RATE, "-o", aiff, text], check=True)
-    subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "96000", aiff, dest], check=True)
+    # say writes 22 kHz mono; let afconvert choose a bitrate that suits it.
+    subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", aiff, dest], check=True)
 
 
 def main():
