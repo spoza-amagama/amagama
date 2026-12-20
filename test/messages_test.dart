@@ -32,34 +32,7 @@ void main() {
       MessageLibrary.fill('You have earned {stars}. You have {total} of {max}.', stars: 1, total: 12, max: 60),
       'You have earned 1 star. You have 12 stars of 60.',
     );
-    final c = lib.pick(stars: 3, total: 3, max: 60, random: Random(1))!;
-    expect(c.text.contains('{'), isFalse);
-  });
-
-  test('splits a message into spoken pieces', () {
-    final parts = MessageLibrary.split('Well done! You have earned {stars}. You have {total} in total.');
-    expect(parts.map((p) => '${p.isNumber ? '#' : ''}${p.value}').toList(),
-        ['Well done! You have earned', '#stars', 'You have', '#total', 'in total.']);
-  });
-
-  test('spoken audio exists for every message (run tool/make_message_audio.py)', () {
-    final manifestFile = File(AssetPaths.messageAudioManifest);
-    expect(manifestFile.existsSync(), isTrue,
-        reason: 'No message audio yet: run  python3 tool/make_message_audio.py');
-    final manifest = jsonDecode(manifestFile.readAsStringSync()) as Map<String, dynamic>;
-    final phrases = Map<String, String>.from(manifest['phrases'] as Map);
-    final max = manifest['max'] as int;
-
-    for (final m in allMessages) {
-      for (final p in MessageLibrary.split(m).where((p) => !p.isNumber)) {
-        expect(phrases.containsKey(p.value), isTrue,
-            reason: 'No audio for "${p.value}". Re-run python3 tool/make_message_audio.py');
-        expect(File(AssetPaths.messagePhrase(phrases[p.value]!)).existsSync(), isTrue);
-      }
-    }
-    for (var n = 0; n <= max; n++) {
-      expect(File(AssetPaths.messageStars(n)).existsSync(), isTrue, reason: 'Missing stars_$n');
-    }
-    expect(File(AssetPaths.messageNumber(max)).existsSync(), isTrue);
+    final m = lib.pick(stars: 3, total: 3, max: 60, random: Random(1));
+    expect(m.contains('{'), isFalse);
   });
 }
