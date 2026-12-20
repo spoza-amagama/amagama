@@ -34,9 +34,11 @@ OUT = os.path.join(ROOT, "assets/audio/messages")
 
 TIERS = ["none", "bronze", "silver", "gold"]
 PLACEHOLDER = re.compile(r"\{(stars|total|max)\}")
-# Preferred adult female UK voices, best first.
-PREFERRED = ["Serena (Premium)", "Serena (Enhanced)", "Kate (Premium)", "Kate (Enhanced)",
-             "Stephanie (Enhanced)", "Serena", "Kate", "Stephanie", "Martha"]
+# Adult female UK voices, best first. A voice matches if its name starts
+# with one of these (e.g. "Serena (Premium)", "Shelley (English (UK))").
+PREFERRED = ["Serena (Premium)", "Kate (Premium)", "Serena (Enhanced)", "Kate (Enhanced)",
+             "Stephanie (Enhanced)", "Serena", "Kate", "Stephanie", "Martha",
+             "Shelley", "Flo", "Sandy"]
 RATE = "165"  # words per minute; a little slower than normal for young children
 
 
@@ -61,21 +63,28 @@ def split(template: str):
     return parts
 
 
-def available_voices():
+def available_voices(locale="en_GB"):
     out = subprocess.run(["say", "-v", "?"], capture_output=True, text=True, check=True).stdout
-    # Lines look like: "Serena (Premium)    en_GB    # Hello..."
-    return [re.split(r"\s{2,}", line.strip())[0] for line in out.splitlines() if line.strip()]
+    # Lines look like: "Shelley (English (UK)) en_GB    # Hello! My name is Shelley."
+    voices = []
+    for line in out.splitlines():
+        m = re.match(r"^(.+?)\s+([a-z]{2,3}_[A-Z0-9]{2,3})\s+#", line)
+        if m and m.group(2) == locale and m.group(1) not in voices:
+            voices.append(m.group(1))
+    return voices
 
 
 def pick_voice(requested):
     voices = available_voices()
     if requested:
-        if requested not in voices:
-            sys.exit(f"Voice '{requested}' not found. Try: say -v '?' | grep en_GB")
-        return requested
-    for v in PREFERRED:
-        if v in voices:
-            return v
+        match = [v for v in voices if v == requested or v.startswith(requested + " ")]
+        if not match:
+            sys.exit(f"Voice '{requested}' not found. UK voices here: {', '.join(voices)}")
+        return match[0]
+    for want in PREFERRED:
+        for v in voices:
+            if v == want or v.startswith(want + " "):
+                return v
     sys.exit("No UK female voice found. Add one in System Settings > Accessibility > "
              "Spoken Content > System Voice > Manage Voices (English (UK): Serena or Kate).")
 
