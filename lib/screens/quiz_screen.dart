@@ -114,30 +114,31 @@ class _QuizScreenState extends State<QuizScreen> {
             onPressed: _askCurrent,
           ),
           const Spacer(),
-          // Capped width so the 2×2 cards fit iPad landscape without overflowing.
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            mainAxisSpacing: 16,
-            crossAxisSpacing: 16,
-            childAspectRatio: 2,
-            physics: const NeverScrollableScrollPhysics(),
-            children: [
-              for (final w in q.options)
-                WordTile(
-                  text: w.text,
-                  fontSize: 38,
-                  color: w.id == _rightId
-                      ? AppColors.correct
-                      : w.id == _wrongId
-                          ? const Color(0xFFFFCDD2)
-                          : Colors.white,
-                  onTap: () => _onTap(w),
-                ),
-            ],
-          ),
+          // Same equal-size, centred layout as Learn (2 + 2 + 1 on a phone).
+          LayoutBuilder(
+            builder: (context, box) {
+              final size = uniformTileSize(box.maxWidth, q.options.length);
+              return Wrap(
+                alignment: WrapAlignment.center,
+                spacing: tileGap,
+                runSpacing: tileGap,
+                children: [
+                  for (final w in q.options)
+                    WordTile(
+                      width: size.width,
+                      height: size.height,
+                      text: w.text,
+                      fontSize: 38,
+                      color: w.id == _rightId
+                          ? AppColors.correct
+                          : w.id == _wrongId
+                              ? const Color(0xFFFFCDD2)
+                              : Colors.white,
+                      onTap: () => _onTap(w),
+                    ),
+                ],
+              );
+            },
           ),
           const Spacer(),
         ],

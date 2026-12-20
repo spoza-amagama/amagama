@@ -21,6 +21,19 @@ class StarRow extends StatelessWidget {
       );
 }
 
+/// Gap between word tiles.
+const double tileGap = 12;
+
+/// One size for every tile in a row-wrapped group of [count] tiles:
+/// as many per row as fit (2 to [count]), each 140–200 wide, half as tall.
+/// Rows are centred, so 5 tiles on a phone sit as 2 + 2 + 1.
+Size uniformTileSize(double maxWidth, int count) {
+  const minW = 140.0, maxW = 200.0;
+  final cols = ((maxWidth + tileGap) / (minW + tileGap)).floor().clamp(2, count);
+  final w = ((maxWidth - tileGap * (cols - 1)) / cols).clamp(0.0, maxW);
+  return Size(w, w * 0.5);
+}
+
 /// Big tappable word tile used in Learn and Quiz.
 /// Give [width]/[height] to make every tile the same size; the word
 /// shrinks to fit if it is too long, but never grows past [fontSize].

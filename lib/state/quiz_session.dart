@@ -10,12 +10,13 @@ class QuizQuestion {
 
 /// Pure quiz logic (no Flutter), so it is easy to unit-test.
 ///
-/// Mechanic: the child hears a word and taps it from 4 cards.
+/// Mechanic: the child hears a word and taps it from the sentence's 5 words
+/// (reshuffled every question).
 /// Each of the sentence's 5 words is asked twice (10 questions).
 /// Only a correct first tap scores; a wrong tap lets them try again.
 class QuizSession {
   static const repeatsPerWord = 2;
-  static const optionCount = 4;
+  static const optionCount = 5;
 
   final List<QuizQuestion> questions;
   int index = 0;
@@ -42,10 +43,12 @@ class QuizSession {
       order.addAll(round);
     }
 
-    final distractorPool = {for (final w in [...pool, ...unique]) w.id: w}.values.toList();
+    // Always offer every word of the sentence. Only if a sentence ever has
+    // fewer than 5 different words, top up with earlier words.
+    final extras = pool.where((w) => !unique.any((u) => u.id == w.id)).toList()..shuffle(rand);
+    final base = [...unique, ...extras.take((optionCount - unique.length).clamp(0, optionCount))];
     final questions = order.map((target) {
-      final others = distractorPool.where((w) => w.id != target.id).toList()..shuffle(rand);
-      final options = [target, ...others.take(optionCount - 1)]..shuffle(rand);
+      final options = List<Word>.of(base)..shuffle(rand);
       return QuizQuestion(target, options);
     }).toList();
 

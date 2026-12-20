@@ -26,11 +26,11 @@ void main() {
     }
   });
 
-  test('4 distinct options including the target', () {
+  test('options are all 5 sentence words', () {
+    final ids = sentence.map((w) => w.id).toSet();
     for (final q in build().questions) {
-      expect(q.options.length, 4);
-      expect(q.options.map((o) => o.id).toSet().length, 4);
-      expect(q.options.any((o) => o.id == q.target.id), isTrue);
+      expect(q.options.length, 5);
+      expect(q.options.map((o) => o.id).toSet(), ids);
     }
   });
 
