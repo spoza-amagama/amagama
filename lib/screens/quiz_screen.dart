@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../core/asset_paths.dart';
 import '../models/curriculum.dart';
 import '../state/app_state.dart';
 import '../state/quiz_session.dart';
@@ -79,9 +80,14 @@ class _QuizScreenState extends State<QuizScreen> {
     final stars = _quiz.stars;
     await _app.recordQuiz(widget.sentence.id, stars);
     if (!mounted) return;
-    // Show the message, and read the whole sentence aloud.
-    setState(() => _message = _app.congratulate(stars));
-    _app.saySentence(widget.sentence.id);
+    // Show the message; read the whole sentence, then say the message.
+    final message = _app.congratulate(stars);
+    setState(() => _message = message);
+    final clip = _app.messageClip(message);
+    _app.audio.playSequence([
+      AssetPaths.sentenceAudio(widget.sentence.id, _app.voice),
+      if (clip != null) clip,
+    ]);
   }
 
   @override

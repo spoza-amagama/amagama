@@ -35,4 +35,16 @@ void main() {
     final m = lib.pick(stars: 3, total: 3, max: 60, random: Random(1));
     expect(m.contains('{'), isFalse);
   });
+
+  test('every message has a spoken clip (run python3 tool/make_message_audio.py)', () {
+    final f = File(AssetPaths.messageAudioManifest);
+    expect(f.existsSync(), isTrue, reason: 'No message audio yet: run python3 tool/make_message_audio.py');
+    final clips = Map<String, String>.from(
+        (jsonDecode(f.readAsStringSync()) as Map<String, dynamic>)['clips'] as Map);
+    for (final m in allMessages.where((m) => !m.contains('{'))) {
+      expect(clips.containsKey(m), isTrue,
+          reason: 'No audio for "$m". Re-run python3 tool/make_message_audio.py');
+      expect(File(AssetPaths.messageAudio(clips[m]!)).existsSync(), isTrue);
+    }
+  });
 }

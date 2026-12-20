@@ -29,5 +29,9 @@ class AssetPaths {
 
   static String badge(String id) => 'assets/images/badges/$id.png';
 
+  /// Spoken congratulation messages, made by tool/make_message_audio.py.
+  static const messageAudioManifest = 'assets/audio/messages/manifest.json';
+  static String messageAudio(String file) => 'assets/audio/messages/$file';
+
   static const lockedSound = 'assets/audio/ui/locked.mp3';
 }

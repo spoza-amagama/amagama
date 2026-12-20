@@ -23,12 +23,14 @@ class AppState extends ChangeNotifier {
 
   late Curriculum curriculum;
   late MessageLibrary messages;
+  Map<String, String> _messageAudio = const {};
   bool ready = false;
 
   Future<void> init() async {
     await _storage.init();
     curriculum = await _repo.load();
     messages = await _repo.loadMessages();
+    _messageAudio = await _repo.loadMessageAudio();
     ready = true;
     notifyListeners();
   }
@@ -60,6 +62,12 @@ class AppState extends ChangeNotifier {
 
   /// Stars that could have been won: 3 for each sentence played.
   int get possibleStars => _played.length * 3;
+
+  /// The spoken clip for a message, or null if it has none.
+  String? messageClip(String text) {
+    final file = _messageAudio[text];
+    return file == null ? null : AssetPaths.messageAudio(file);
+  }
 
   /// A congratulation line for the stars just earned.
   String congratulate(int stars) =>
