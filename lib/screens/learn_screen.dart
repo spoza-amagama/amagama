@@ -41,22 +41,29 @@ class _LearnScreenState extends State<LearnScreen> {
           child: Column(
             children: [
               const Spacer(),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 12,
-                runSpacing: 12,
-                children: [
-                  for (var i = 0; i < words.length; i++)
-                    WordTile(
-                      // Show the sentence's own capitalisation for the first word.
-                      text: i == 0 ? _capitalise(words[i].text) : words[i].text,
-                      color: _heard.contains(i) ? const Color(0xFFFFF3C4) : Colors.white,
-                      onTap: () {
-                        setState(() => _heard.add(i));
-                        app.sayWord(words[i].id);
-                      },
-                    ),
-                ],
+              LayoutBuilder(
+                builder: (context, box) {
+                  final size = _tileSize(box.maxWidth, words.length);
+                  return Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: _gap,
+                    runSpacing: _gap,
+                    children: [
+                      for (var i = 0; i < words.length; i++)
+                        WordTile(
+                          width: size.width,
+                          height: size.height,
+                          // Show the sentence's own capitalisation for the first word.
+                          text: i == 0 ? _capitalise(words[i].text) : words[i].text,
+                          color: _heard.contains(i) ? const Color(0xFFFFF3C4) : Colors.white,
+                          onTap: () {
+                            setState(() => _heard.add(i));
+                            app.sayWord(words[i].id);
+                          },
+                        ),
+                    ],
+                  );
+                },
               ),
               const SizedBox(height: 28),
               IconButton.filled(
@@ -85,6 +92,18 @@ class _LearnScreenState extends State<LearnScreen> {
         ),
       ),
     );
+  }
+
+  static const double _gap = 12;
+
+  /// Same size for every tile: as many per row as fit (2 to [count]),
+  /// each between 140 and 200 wide. Rows are centred, so 5 words on a
+  /// phone sit as 2 + 2 + 1.
+  static Size _tileSize(double maxWidth, int count) {
+    const minW = 140.0, maxW = 200.0;
+    var cols = ((maxWidth + _gap) / (minW + _gap)).floor().clamp(2, count);
+    final w = ((maxWidth - _gap * (cols - 1)) / cols).clamp(0.0, maxW);
+    return Size(w, w * 0.5);
   }
 
   static String _capitalise(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
