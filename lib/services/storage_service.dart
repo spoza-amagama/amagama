@@ -37,8 +37,10 @@ class StorageService {
 
   /// A replay replaces the sentence's previous score.
   Future<void> setStars(int sentenceId, int stars) async {
+    // Read the best BEFORE overwriting the score: best() falls back to it.
+    final previousBest = best(sentenceId);
     await _prefs.setInt(_kStars(sentenceId), stars);
-    if (stars > best(sentenceId)) await _prefs.setInt(_kBest(sentenceId), stars);
+    await _prefs.setInt(_kBest(sentenceId), stars > previousBest ? stars : previousBest);
   }
 
   Future<void> resetProgress() async {
