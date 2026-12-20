@@ -12,8 +12,7 @@ void main() {
     jsonDecode(File(AssetPaths.curriculum).readAsStringSync()) as Map<String, dynamic>,
   );
 
-  void expectExists(String path) =>
-      expect(File(path).existsSync(), isTrue, reason: 'Missing asset: $path');
+  void expectExists(String path) => expect(File(path).existsSync(), isTrue, reason: 'Missing asset: $path');
 
   test('curriculum shape: 20 sentences, 90 unique words, all referenced', () {
     expect(curriculum.sentences.length, 20);
@@ -48,19 +47,14 @@ void main() {
     }
   });
 
-  test('avatars, badges, rewards, UI sounds and logo exist', () {
+  test('avatars, badges, UI sounds and logo exist', () {
     for (var i = 0; i < AssetPaths.avatarCount; i++) {
       expectExists(AssetPaths.avatar(i));
     }
     for (final b in AssetPaths.badgeFiles) {
       expectExists(AssetPaths.badge(b));
     }
-    AssetPaths.rewardClipCount.forEach((tier, count) {
-      for (var n = 1; n <= count; n++) {
-        expectExists(AssetPaths.rewardAudio(tier, n));
-      }
-    });
-    expectExists(AssetPaths.tapSound);
+    expectExists(AssetPaths.lockedSound);
     expectExists(AssetPaths.logo);
   });
 }

@@ -5,6 +5,7 @@ class AppColors {
   static const primary = Color(0xFFFFC107);
   static const ink = Color(0xFF3E2723);
   static const correct = Color(0xFF43A047);
+  static const hint = Color(0xFFFFE082); // the right card, shown after two misses
   static const wrong = Color(0xFFE53935);
   static const locked = Color(0xFFBDBDBD);
   static const star = Color(0xFFFFB300);

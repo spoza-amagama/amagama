@@ -1,0 +1,35 @@
+{
+  "_help": "Congratulation messages shown when a sentence is finished. One is picked at random from the list that matches the stars just earned. Keep them short and simple for ages 5-8. Optional placeholders: {stars} = stars earned this time, {total} = stars won so far, {max} = stars possible so far.",
+
+  "gold": [
+    "Amazing! You got them all. Keep going!",
+    "Superstar! Every word right!",
+    "Wow, you got them all! Brilliant!",
+    "Brilliant reading! Keep it up!",
+    "Fantastic! On to the next one!",
+    "You are a word wizard!"
+  ],
+
+  "silver": [
+    "Well done! Keep going!",
+    "Great work! Nearly all of them!",
+    "Nice reading! Keep going!",
+    "Good job! Try again for 3 stars!",
+    "Well done you!"
+  ],
+
+  "bronze": [
+    "Well done! Keep going!",
+    "Good effort! Keep practising!",
+    "You did it! Keep practising!",
+    "Nice try! Play again to win more stars!",
+    "Good work! Keep going!"
+  ],
+
+  "none": [
+    "Good try! Listen again and have another go.",
+    "Nearly there! Play again to win a star.",
+    "Keep practising! You can do it.",
+    "Good listening! Try again and you will get a star."
+  ]
+}

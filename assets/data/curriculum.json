@@ -8,6 +8,7 @@
     {
       "id": 1,
       "text": "Cats sit on the mat.",
+      "scene": "🐈🧶🐈",
       "words": [
         "cats",
         "sit",
@@ -19,6 +20,7 @@
     {
       "id": 2,
       "text": "I see you and him.",
+      "scene": "👀👦👧",
       "words": [
         "i",
         "see",
@@ -30,6 +32,7 @@
     {
       "id": 3,
       "text": "She had one big dog.",
+      "scene": "👧🐕",
       "words": [
         "she",
         "had",
@@ -41,6 +44,7 @@
     {
       "id": 4,
       "text": "We can go with them.",
+      "scene": "🚶🚶‍♀️🚶‍♂️",
       "words": [
         "we",
         "can",
@@ -52,6 +56,7 @@
     {
       "id": 5,
       "text": "He is in the house.",
+      "scene": "👦🏠",
       "words": [
         "he",
         "is",
@@ -63,6 +68,7 @@
     {
       "id": 6,
       "text": "They are at the park.",
+      "scene": "🧒🌳⚽",
       "words": [
         "they",
         "are",
@@ -74,6 +80,7 @@
     {
       "id": 7,
       "text": "This was for your book.",
+      "scene": "🎁📖",
       "words": [
         "this",
         "was",
@@ -85,6 +92,7 @@
     {
       "id": 8,
       "text": "From where did you come?",
+      "scene": "🧳❓",
       "words": [
         "from",
         "where",
@@ -96,6 +104,7 @@
     {
       "id": 9,
       "text": "What will she do now?",
+      "scene": "🤔👧",
       "words": [
         "what",
         "will",
@@ -107,6 +116,7 @@
     {
       "id": 10,
       "text": "Not all people like that.",
+      "scene": "🍋😖😋",
       "words": [
         "not",
         "all",
@@ -118,6 +128,7 @@
     {
       "id": 11,
       "text": "Time has gone so fast.",
+      "scene": "⏰💨",
       "words": [
         "time",
         "has",
@@ -129,6 +140,7 @@
     {
       "id": 12,
       "text": "More work makes good days.",
+      "scene": "🔨🌞",
       "words": [
         "more",
         "work",
@@ -140,6 +152,7 @@
     {
       "id": 13,
       "text": "Look into my first box.",
+      "scene": "👀📦",
       "words": [
         "look",
         "into",
@@ -151,6 +164,7 @@
     {
       "id": 14,
       "text": "There were two small birds.",
+      "scene": "🐦🐦",
       "words": [
         "there",
         "were",
@@ -162,6 +176,7 @@
     {
       "id": 15,
       "text": "Call me when it's over.",
+      "scene": "📞🎉",
       "words": [
         "call",
         "me",
@@ -173,6 +188,7 @@
     {
       "id": 16,
       "text": "Find water under the bridge.",
+      "scene": "💧🌉",
       "words": [
         "find",
         "water",
@@ -184,6 +200,7 @@
     {
       "id": 17,
       "text": "Before we sleep, eat dinner.",
+      "scene": "🍝😴",
       "words": [
         "before",
         "we",
@@ -195,6 +212,7 @@
     {
       "id": 18,
       "text": "Make sound with your mouth.",
+      "scene": "👄🎵",
       "words": [
         "make",
         "sound",
@@ -206,6 +224,7 @@
     {
       "id": 19,
       "text": "Could you bring this here?",
+      "scene": "🎒👉",
       "words": [
         "could",
         "you",
@@ -217,6 +236,7 @@
     {
       "id": 20,
       "text": "Every child should read today.",
+      "scene": "👧📚",
       "words": [
         "every",
         "child",

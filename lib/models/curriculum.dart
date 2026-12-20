@@ -17,12 +17,16 @@ class Sentence {
   final String text;
   final List<String> wordIds;
 
-  const Sentence({required this.id, required this.text, required this.wordIds});
+  /// A few emoji that set the scene for the sentence's story.
+  final String scene;
+
+  const Sentence({required this.id, required this.text, required this.wordIds, this.scene = ''});
 
   factory Sentence.fromJson(Map<String, dynamic> j) => Sentence(
         id: j['id'] as int,
         text: j['text'] as String,
         wordIds: List<String>.from(j['words'] as List),
+        scene: j['scene'] as String? ?? '',
       );
 }
 
@@ -34,12 +38,9 @@ class Curriculum {
 
   factory Curriculum.fromJson(Map<String, dynamic> j) {
     final words = {
-      for (final w in (j['words'] as List))
-        (w['id'] as String): Word.fromJson(w as Map<String, dynamic>),
+      for (final w in (j['words'] as List)) (w['id'] as String): Word.fromJson(w as Map<String, dynamic>),
     };
-    final sentences = (j['sentences'] as List)
-        .map((s) => Sentence.fromJson(s as Map<String, dynamic>))
-        .toList()
+    final sentences = (j['sentences'] as List).map((s) => Sentence.fromJson(s as Map<String, dynamic>)).toList()
       ..sort((a, b) => a.id.compareTo(b.id));
     return Curriculum(sentences: sentences, words: words);
   }
@@ -47,6 +48,5 @@ class Curriculum {
   List<Word> wordsOf(Sentence s) => s.wordIds.map((id) => words[id]!).toList();
 
   /// Words introduced up to and including [sentenceId] (used for quiz distractors).
-  List<Word> wordsUpTo(int sentenceId) =>
-      words.values.where((w) => w.firstSentence <= sentenceId).toList();
+  List<Word> wordsUpTo(int sentenceId) => words.values.where((w) => w.firstSentence <= sentenceId).toList();
 }

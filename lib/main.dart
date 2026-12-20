@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'screens/avatar_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/players_screen.dart';
 import 'state/app_state.dart';
 import 'theme.dart';
 
@@ -30,8 +30,9 @@ class AmagamaApp extends StatelessWidget {
           if (!app.ready) {
             return const Scaffold(body: Center(child: CircularProgressIndicator()));
           }
-          // First launch: pick an avatar, then straight to the sentences.
-          return app.hasAvatar ? const HomeScreen() : const AvatarScreen(firstRun: true);
+          if (app.hasPlayer) return const HomeScreen();
+          // Nobody chosen yet: first child adds themselves; otherwise pick.
+          return app.players.isEmpty ? const NewPlayerScreen() : const PlayersScreen();
         },
       ),
     );
