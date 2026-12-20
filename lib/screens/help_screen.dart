@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+
+import '../theme.dart';
+import '../widgets/common.dart';
+
+/// "How to play" – opened from the ? button on the home screen.
+class HelpScreen extends StatelessWidget {
+  const HelpScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('How to play')),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 640),
+          child: ListView(
+            padding: const EdgeInsets.all(20),
+            children: const [
+              _Step(
+                icon: Icons.pets_rounded,
+                title: 'Pick an animal',
+                body: 'Choose your animal friend. You can change it later in Settings.',
+              ),
+              _Step(
+                icon: Icons.grid_view_rounded,
+                title: 'Choose a sentence',
+                body: 'There are 20 sentences. Start with number 1. '
+                    'Locked ones open when you win a star on the one before.',
+              ),
+              _Step(
+                icon: Icons.touch_app_rounded,
+                title: 'Learn',
+                body: 'Listen to the sentence. Tap each word to hear it. '
+                    'Tap the speaker to hear the sentence again. '
+                    'When you have tapped every word, press Play.',
+              ),
+              _Step(
+                icon: Icons.hearing_rounded,
+                title: 'Play',
+                body: 'Listen to the word, then tap the matching card. '
+                    'Green means right! Pink means try again. '
+                    'You get 10 words – each word comes twice.',
+              ),
+              _Step(
+                icon: Icons.star_rounded,
+                title: 'Win stars',
+                body: 'Get it right first time to score.',
+                trailing: _StarTable(),
+              ),
+              _Step(
+                icon: Icons.replay_rounded,
+                title: 'Play again',
+                body: 'Replay any sentence to win more stars. '
+                    'Your total stars are shown at the top.',
+              ),
+              _Step(
+                icon: Icons.settings_rounded,
+                title: 'For grown-ups',
+                body: 'The cog opens Settings: choose a boy or girl voice, '
+                    'change the animal, or reset progress.',
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Step extends StatelessWidget {
+  const _Step({required this.icon, required this.title, required this.body, this.trailing});
+
+  final IconData icon;
+  final String title;
+  final String body;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 14),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CircleAvatar(
+              radius: 26,
+              backgroundColor: AppColors.primary,
+              foregroundColor: AppColors.ink,
+              child: Icon(icon, size: 30),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 4),
+                  Text(body, style: const TextStyle(fontSize: 18, height: 1.3)),
+                  if (trailing != null) ...[const SizedBox(height: 10), trailing!],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StarTable extends StatelessWidget {
+  const _StarTable();
+
+  @override
+  Widget build(BuildContext context) {
+    const rows = [(3, '9 or 10 right'), (2, '7 or 8 right'), (1, '5 or 6 right')];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (stars, label) in rows)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Row(
+              children: [
+                StarRow(stars: stars, size: 24),
+                const SizedBox(width: 12),
+                Text(label, style: const TextStyle(fontSize: 18)),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}

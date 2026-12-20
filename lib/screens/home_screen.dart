@@ -5,6 +5,7 @@ import '../core/asset_paths.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'help_screen.dart';
 import 'learn_screen.dart';
 import 'settings_screen.dart';
 
@@ -27,6 +28,14 @@ class HomeScreen extends StatelessWidget {
         actions: [
           Center(child: Text('${app.totalStars} ', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800))),
           const Icon(Icons.star_rounded, color: AppColors.star),
+          IconButton(
+            icon: const Icon(Icons.help_outline_rounded),
+            tooltip: 'How to play',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const HelpScreen()),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.settings_rounded),
             tooltip: 'Grown-ups',
