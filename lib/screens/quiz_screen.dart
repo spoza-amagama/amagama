@@ -58,7 +58,6 @@ class _QuizScreenState extends State<QuizScreen> {
         _wrongId = null;
         _locked = true;
       });
-      _app.audio.playTap();
       await Future.delayed(const Duration(milliseconds: 600));
       if (!mounted) return;
       setState(() {

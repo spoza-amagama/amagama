@@ -36,6 +36,5 @@ class AssetPaths {
   static String messageStars(int n) => '$messageAudioDir/numbers/stars_$n.m4a';
   static String messageNumber(int n) => '$messageAudioDir/numbers/num_$n.m4a';
 
-  static const tapSound = 'assets/audio/ui/drum.wav';
   static const lockedSound = 'assets/audio/ui/locked.mp3';
 }

@@ -36,8 +36,6 @@ class AudioService {
     }
   }
 
-  Future<void> playTap() => _play(_fx, AssetPaths.tapSound);
-
   Future<void> playLocked() => _play(_fx, AssetPaths.lockedSound);
 
   int _run = 0; // bumps when new speech starts, cancelling a sequence

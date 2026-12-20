@@ -55,7 +55,6 @@ void main() {
     for (final b in AssetPaths.badgeFiles) {
       expectExists(AssetPaths.badge(b));
     }
-    expectExists(AssetPaths.tapSound);
     expectExists(AssetPaths.lockedSound);
     expectExists(AssetPaths.logo);
   });
