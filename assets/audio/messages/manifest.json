@@ -1,0 +1,24 @@
+{
+  "voice": "Shelley (English (UK))",
+  "clips": {
+    "Good try! Listen again and have another go.": "none_01.m4a",
+    "Nearly there! Play again to win a star.": "none_02.m4a",
+    "Keep practising! You can do it.": "none_03.m4a",
+    "Good listening! Try again and you will get a star.": "none_04.m4a",
+    "Well done! Keep going!": "bronze_01.m4a",
+    "Good effort! Keep practising!": "bronze_02.m4a",
+    "You did it! Keep practising!": "bronze_03.m4a",
+    "Nice try! Play again to win more stars!": "bronze_04.m4a",
+    "Good work! Keep going!": "bronze_05.m4a",
+    "Great work! Nearly all of them!": "silver_02.m4a",
+    "Nice reading! Keep going!": "silver_03.m4a",
+    "Good job! Try again for 3 stars!": "silver_04.m4a",
+    "Well done you!": "silver_05.m4a",
+    "Amazing! You got them all. Keep going!": "gold_01.m4a",
+    "Superstar! Every word right!": "gold_02.m4a",
+    "Wow, you got them all! Brilliant!": "gold_03.m4a",
+    "Brilliant reading! Keep it up!": "gold_04.m4a",
+    "Fantastic! On to the next one!": "gold_05.m4a",
+    "You are a word wizard!": "gold_06.m4a"
+  }
+}
