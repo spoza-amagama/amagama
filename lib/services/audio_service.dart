@@ -20,7 +20,10 @@ class AudioService {
     final run = ++_run;
     for (final path in assetPaths) {
       if (run != _run) return;
-      final done = _speech.onPlayerComplete.first
+      // Turn "clip finished" into a plain Future<void> so the timeout
+      // fallback (a missing or stuck clip) has the right type.
+      final Future<void> done = _speech.onPlayerComplete.first
+          .then<void>((_) {})
           .timeout(const Duration(seconds: 8), onTimeout: () {});
       try {
         await _speech.stop();
